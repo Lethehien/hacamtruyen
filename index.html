@@ -1,0 +1,511 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100b18">
+<title>Hắc Ám Truyện — Thư viện truyện & tiểu thuyết</title>
+<style>
+:root {
+  --bg: #0b0811;
+  --panel: #15101f;
+  --purple: #9b65d6;
+  --violet: #c09bea;
+  --text: #f4effa;
+  --muted: #aaa0b8;
+  --line: #332542;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: radial-gradient(ellipse at 75% 0%, #2a1740 0, transparent 38%), var(--bg);
+  color: var(--text);
+  font: 16px/1.6 Georgia, serif;
+}
+header {
+  border-bottom: 1px solid var(--line);
+  background: #0b0811d9;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  backdrop-filter: blur(12px);
+}
+.nav {
+  max-width: 1180px;
+  margin: auto;
+  padding: 15px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 23px;
+  letter-spacing: 2px;
+  color: #e9d9ff;
+  text-decoration: none;
+}
+.mark {
+  width: 38px;
+  height: 38px;
+  border: 1px solid #8e5cc0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #d5b5ff;
+  font-size: 21px;
+}
+nav { display: flex; gap: 22px; }
+nav a { color: var(--muted); text-decoration: none; }
+.wrap { max-width: 1180px; margin: auto; padding: 0 22px; }
+.hero {
+  padding: 75px 0 58px;
+  display: grid;
+  grid-template-columns: 1.3fr .7fr;
+  gap: 40px;
+  align-items: center;
+}
+.eyebrow {
+  color: var(--violet);
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  font: 12px Arial, sans-serif;
+}
+h1 {
+  font-size: clamp(42px, 6vw, 70px);
+  line-height: 1.08;
+  margin: 16px 0;
+  font-weight: normal;
+}
+.hero p { max-width: 620px; color: #b9afc4; font-size: 17px; }
+.actions { display: flex; gap: 12px; margin-top: 26px; flex-wrap: wrap; }
+.btn {
+  border: 1px solid #8054aa;
+  background: linear-gradient(135deg, #70449a, #3c2455);
+  color: white;
+  padding: 11px 18px;
+  border-radius: 6px;
+  cursor: pointer;
+  font: 14px Arial, sans-serif;
+  text-decoration: none;
+}
+.btn.secondary { background: transparent; border-color: var(--line); }
+.hero-art {
+  height: 280px;
+  border: 1px solid #4b3261;
+  border-radius: 12px;
+  background: linear-gradient(145deg, #2a1740, #100b18 70%);
+  display: grid;
+  place-items: center;
+  position: relative;
+  overflow: hidden;
+}
+.moon {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #f4e7ff, #b58bd9 45%, #68428d 72%, #24152f);
+  box-shadow: 0 0 70px #b77df766;
+}
+.art-caption {
+  position: absolute;
+  bottom: 18px;
+  letter-spacing: 5px;
+  color: #c9b1e0;
+  font-size: 11px;
+}
+.section-head {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  margin: 24px 0;
+}
+h2 { font-size: 27px; font-weight: normal; }
+.sub { color: var(--muted); font: 13px Arial, sans-serif; }
+.toolbar { display: flex; gap: 10px; margin: 18px 0 25px; }
+input, select, textarea {
+  background: #120d1a;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: var(--text);
+  padding: 11px 12px;
+}
+#search { flex: 1; min-width: 210px; }
+.filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 22px; }
+.chip {
+  border: 1px solid var(--line);
+  color: #c5b8d2;
+  background: transparent;
+  border-radius: 20px;
+  padding: 7px 13px;
+  cursor: pointer;
+}
+.chip.active, .chip:hover { background: #3a2450; color: white; }
+.grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.book {
+  background: linear-gradient(160deg, #1b1427, #110d18);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  overflow: hidden;
+  transition: .2s;
+}
+.book:hover { transform: translateY(-4px); border-color: #8054aa; }
+.cover {
+  height: 190px;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 50% 38%, #63427d, #241532 62%, #110c18);
+  font-size: 48px;
+  color: #d8b9f5;
+}
+.book-info { padding: 15px; }
+.genre {
+  color: #bb8be7;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font: 10px Arial, sans-serif;
+}
+.book h3 { font-size: 19px; font-weight: normal; }
+.book p { color: var(--muted); font-size: 13px; min-height: 40px; }
+.meta {
+  display: flex;
+  justify-content: space-between;
+  color: #887d96;
+  font: 11px Arial, sans-serif;
+}
+.read { display: block; margin-top: 14px; width: 100%; text-align: center; }
+.empty {
+  color: var(--muted);
+  padding: 35px;
+  text-align: center;
+  border: 1px dashed var(--line);
+  grid-column: 1 / -1;
+}
+.add-panel {
+  margin: 65px 0 45px;
+  padding: 25px;
+  background: #15101f;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.form-grid textarea { grid-column: 1 / -1; min-height: 100px; }
+.form-grid .wide { grid-column: 1 / -1; }
+footer {
+  border-top: 1px solid var(--line);
+  padding: 28px 0;
+  color: #80758d;
+  text-align: center;
+}
+.modal {
+  position: fixed;
+  inset: 0;
+  background: #050309df;
+  z-index: 10;
+  display: none;
+  place-items: center;
+  padding: 20px;
+}
+.modal.show { display: grid; }
+.modal-card {
+  width: min(700px, 100%);
+  max-height: 85vh;
+  overflow: auto;
+  background: #171020;
+  border: 1px solid #674987;
+  border-radius: 10px;
+  padding: 28px;
+  position: relative;
+}
+.close {
+  position: absolute;
+  right: 15px;
+  top: 12px;
+  background: none;
+  border: 0;
+  color: white;
+  font-size: 24px;
+  cursor: pointer;
+}
+.story-text { white-space: pre-wrap; color: #d4c9df; margin-top: 20px; }
+@media(max-width:850px) {
+  .grid { grid-template-columns: repeat(2, 1fr); }
+  .hero { grid-template-columns: 1fr; }
+  .hero-art { height: 210px; }
+}
+@media(max-width:520px) {
+  .grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .cover { height: 140px; }
+  .form-grid { grid-template-columns: 1fr; }
+  .form-grid textarea, .form-grid .wide { grid-column: auto; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a class="brand" href="#">
+      <span class="mark">☾</span>
+      <span>HẮC ÁM TRUYỆN</span>
+    </a>
+    <nav>
+      <a href="#home">Trang chủ</a>
+      <a href="#library">Thư viện</a>
+      <a href="#write">Đăng truyện</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+<section class="hero" id="home">
+  <div>
+    <div class="eyebrow">Nơi những câu chuyện thức giấc</div>
+    <h1>Mỗi trang sách,<br><em>một thế giới khác.</em></h1>
+    <p>Chào mừng đến với Hắc Ám Truyện — góc nhỏ dành cho người mê truyện và tiểu thuyết. Khám phá những thế giới kỳ ảo, bí ẩn và những câu chuyện do chính bạn viết nên.</p>
+    <div class="actions">
+      <a class="btn" href="#library">Khám phá truyện</a>
+      <a class="btn secondary" href="#write">Bắt đầu đăng truyện</a>
+    </div>
+  </div>
+  <div class="hero-art">
+    <div class="moon"></div>
+    <div class="art-caption">THE MIDNIGHT LIBRARY</div>
+  </div>
+</section>
+
+<section id="library">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">Khám phá</div>
+      <h2>Thư viện truyện</h2>
+    </div>
+    <span class="sub" id="count">0 tác phẩm</span>
+  </div>
+
+  <div class="toolbar">
+    <input id="search" placeholder="Tìm tên truyện hoặc tác giả...">
+    <select id="sort">
+      <option value="new">Mới đăng trước</option>
+      <option value="az">Tên A–Z</option>
+    </select>
+  </div>
+
+  <div class="filters" id="filters">
+    <button class="chip active" data-genre="Tất cả">Tất cả</button>
+    <button class="chip" data-genre="Fantasy">Fantasy</button>
+    <button class="chip" data-genre="Kinh dị">Kinh dị</button>
+    <button class="chip" data-genre="Ngôn tình">Ngôn tình</button>
+    <button class="chip" data-genre="Trinh thám">Trinh thám</button>
+    <button class="chip" data-genre="Phiêu lưu">Phiêu lưu</button>
+  </div>
+
+  <div class="grid" id="books"></div>
+</section>
+
+<section class="add-panel" id="write">
+  <div class="eyebrow">Dành cho tác giả</div>
+  <h2>Đăng câu chuyện của bạn</h2>
+  <p class="sub">Thêm tác phẩm vào thư viện ngay trên trình duyệt này.</p>
+
+  <form id="storyForm" class="form-grid">
+    <input name="title" placeholder="Tên truyện / tiểu thuyết" required>
+    <input name="author" placeholder="Bút danh / tác giả" required>
+    <select name="genre">
+      <option>Fantasy</option>
+      <option>Kinh dị</option>
+      <option>Ngôn tình</option>
+      <option>Trinh thám</option>
+      <option>Phiêu lưu</option>
+      <option>Khác</option>
+    </select>
+    <input name="chapter" placeholder="Ví dụ: 12 chương / Đang ra">
+    <textarea name="description" placeholder="Giới thiệu ngắn về truyện..." required></textarea>
+    <textarea name="content" placeholder="Nội dung truyện hoặc chương đầu tiên..." required></textarea>
+    <button class="btn wide" type="submit">＋ Đăng truyện</button>
+  </form>
+  <p class="sub">Lưu ý: bản mẫu lưu truyện trong bộ nhớ trình duyệt của thiết bị hiện tại, chưa đăng công khai lên Internet.</p>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">☾ HẮC ÁM TRUYỆN · Một nơi trú ẩn cho những tâm hồn yêu chữ</div>
+</footer>
+
+<div class="modal" id="reader">
+  <div class="modal-card">
+    <button class="close" id="close">×</button>
+    <div class="eyebrow" id="readGenre"></div>
+    <h2 id="readTitle"></h2>
+    <div class="sub" id="readMeta"></div>
+    <p id="readDesc"></p>
+    <div class="story-text" id="readContent"></div>
+  </div>
+</div>
+
+<script>
+const defaults = [
+{
+ title:"Dạ Khúc Của Mặt Trăng",
+ author:"Lam Vũ",
+ genre:"Fantasy",
+ chapter:"12 chương",
+ description:"Một lữ khách tỉnh dậy giữa khu rừng không có bình minh.",
+ content:"Chương 1 — Khu rừng không bình minh\n\nKhi mở mắt, thứ đầu tiên nàng nhìn thấy là một vầng trăng tím treo lơ lửng giữa những tán cây...",
+ symbol:"☾"
+},
+{
+ title:"Căn Phòng Cuối Hành Lang",
+ author:"Mộc Miên",
+ genre:"Kinh dị",
+ chapter:"Đang ra",
+ description:"Ký túc xá cũ có một căn phòng bị khóa.",
+ content:"Chương 1 — Tiếng gõ cửa\n\nBa tiếng gõ vang lên lúc 2 giờ 17 phút...",
+ symbol:"♜"
+},
+{
+ title:"Mùa Hạ Năm Ấy",
+ author:"An Nhiên",
+ genre:"Ngôn tình",
+ chapter:"8 chương",
+ description:"Một cuộc gặp tình cờ ở ga tàu đưa hai người xa lạ trở lại.",
+ content:"Chương 1 — Chuyến tàu muộn\n\nCơn mưa đầu hạ làm nhòe bảng giờ tàu...",
+ symbol:"❀"
+},
+{
+ title:"Hồ Sơ Người Không Tên",
+ author:"Kha",
+ genre:"Trinh thám",
+ chapter:"5 chương",
+ description:"Một vụ án không có nạn nhân, không có hiện trường.",
+ content:"Chương 1 — Lá thư thứ nhất\n\nPhong bì màu xám nằm ngay ngắn trên bàn làm việc...",
+ symbol:"⌕"
+},
+{
+ title:"Quỷ Bí Chi Chủ",
+ author:"Ái Tiềm Thủy Đích Ô Tặc",
+ genre:"Fantasy",
+ chapter:"Đã hoàn thành",
+ description:"Một chàng trai tỉnh dậy trong thế giới mang dáng dấp châu Âu thời hơi nước, nơi máy móc, bói toán và những bí ẩn cổ xưa đan xen.",
+ content:"GIỚI THIỆU TÁC PHẨM\n\nQuỷ Bí Chi Chủ là tiểu thuyết huyền huyễn pha trinh thám huyền bí, kinh dị vũ trụ và steampunk. Đây là phần giới thiệu, không phải nội dung chương truyện.",
+ symbol:"☽",
+ externalUrl:"https://book.qidian.com/"
+}
+];
+
+let stories = JSON.parse(localStorage.getItem("tuda_stories") || "null") || defaults;
+if (!stories.some(s => s.title === "Quỷ Bí Chi Chủ")) {
+  stories.push(defaults.find(s => s.title === "Quỷ Bí Chi Chủ"));
+}
+let activeGenre = "Tất cả";
+const books = document.getElementById("books");
+
+function save() {
+  localStorage.setItem("tuda_stories", JSON.stringify(stories));
+}
+
+function escapeHtml(value) {
+  return String(value || "").replace(/[&<>"']/g, c => ({
+    "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
+  }[c]));
+}
+
+function render() {
+  const q = document.getElementById("search").value.toLowerCase();
+  let list = stories.filter(s =>
+    (activeGenre === "Tất cả" || s.genre === activeGenre) &&
+    (`${s.title} ${s.author} ${s.description}`).toLowerCase().includes(q)
+  );
+
+  if (document.getElementById("sort").value === "az") {
+    list.sort((a,b) => a.title.localeCompare(b.title, "vi"));
+  }
+
+  document.getElementById("count").textContent = `${list.length} tác phẩm`;
+
+  books.innerHTML = list.length ? list.map(s => `
+    <article class="book">
+      <div class="cover">${s.symbol || "✧"}</div>
+      <div class="book-info">
+        <div class="genre">${escapeHtml(s.genre)}</div>
+        <h3>${escapeHtml(s.title)}</h3>
+        <p>${escapeHtml(s.description)}</p>
+        <div class="meta">
+          <span>${escapeHtml(s.author)}</span>
+          <span>${escapeHtml(s.chapter || "")}</span>
+        </div>
+        <button class="btn read" data-index="${stories.indexOf(s)}">Xem giới thiệu</button>
+        ${s.externalUrl ? `<a class="btn secondary read" href="${s.externalUrl}" target="_blank" rel="noopener">Đến trang tác phẩm</a>` : ""}
+      </div>
+    </article>
+  `).join("") : `<div class="empty">Chưa tìm thấy truyện phù hợp.</div>`;
+}
+
+document.getElementById("filters").addEventListener("click", e => {
+  const b = e.target.closest("button[data-genre]");
+  if (!b) return;
+  activeGenre = b.dataset.genre;
+  document.querySelectorAll(".chip").forEach(x =>
+    x.classList.toggle("active", x === b)
+  );
+  render();
+});
+
+document.getElementById("search").addEventListener("input", render);
+document.getElementById("sort").addEventListener("change", render);
+
+books.addEventListener("click", e => {
+  const b = e.target.closest("[data-index]");
+  if (!b) return;
+  const s = stories[Number(b.dataset.index)];
+
+  document.getElementById("readGenre").textContent = s.genre;
+  document.getElementById("readTitle").textContent = s.title;
+  document.getElementById("readMeta").textContent = `${s.author} · ${s.chapter || "Tác phẩm"}`;
+  document.getElementById("readDesc").textContent = s.description;
+  document.getElementById("readContent").textContent = s.content;
+  document.getElementById("reader").classList.add("show");
+});
+
+document.getElementById("close").onclick = () =>
+  document.getElementById("reader").classList.remove("show");
+
+document.getElementById("reader").addEventListener("click", e => {
+  if (e.target.id === "reader") e.currentTarget.classList.remove("show");
+});
+
+document.getElementById("storyForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const f = new FormData(e.target);
+
+  stories.unshift({
+    title: f.get("title"),
+    author: f.get("author"),
+    genre: f.get("genre"),
+    chapter: f.get("chapter"),
+    description: f.get("description"),
+    content: f.get("content"),
+    symbol: "✧"
+  });
+
+  save();
+  e.target.reset();
+  activeGenre = "Tất cả";
+
+  document.querySelectorAll(".chip").forEach(x =>
+    x.classList.toggle("active", x.dataset.genre === "Tất cả")
+  );
+
+  render();
+  document.getElementById("library").scrollIntoView({behavior:"smooth"});
+  alert("Đã thêm truyện vào thư viện trên thiết bị này!");
+});
+
+render();
+</script>
+</body>
+</html>
